@@ -22,7 +22,11 @@ transform ukuran_dinda:
     zoom 0.65
     yoffset 1200
     xoffset 400
-    
+
+transform tempat_kiki:
+    xalign 0.08
+    yalign 1.0
+    zoom 0.8
 # Deklarasikan gambar di bawah line ini, menggunakan pernyataan image.
 # cnth. image eileen happy = "eileen_happy.png"
 image bg room1 = "images/bg/room_night.jpg"
@@ -35,6 +39,22 @@ image bg lake1 = "images/bg/lake_morning.jpg"
 image bg lake2 = "images/bg/lake_dusk.jpg"
 image reza idle = "images/sprites/reza.png" 
 image dinda idle = "images/sprites/dinda.png" 
+
+layeredimage kiki :
+
+    always:
+        "images/sprites/kiki_base.png"
+
+    group exspression :
+        attribute confused:
+            "images/sprites/kiki_confused.png"
+        attribute glasses:
+            "images/sprites/kiki_glasses.png"
+        attribute idle:
+            "images/sprites/kiki_idle.png"
+        attribute sad:
+            "images/sprites/kiki_sad.png"
+
 # Deklarasikan karakter yang digunakan di game.
 define k = Character('Kiki', color="#005F99")          
 define a = Character('Adek Kiki', color="#B36B00")   
@@ -51,11 +71,23 @@ define aco = Character('???', color="#3D444D")
 define ace = Character('???', color="#3D444D")
 define pn = Character('Panitia', color="#0E665E")      
 define kr = Character('Kiki & Reza', color="#4A701C") 
+
 # Game dimulai disini.
 label start:
 
+    scene bg kereta
+
+    
+
+
     scene bg kereta with dissolve
 
+    show kiki idle:
+        xalign 0.08
+        yalign 1.0
+        zoom 0.5
+        yoffset 1000
+        xoffset -300
     k "Halo ibuuu"
 
     i "Kiki! Udah sampe belum, Nak? Dari tadi Ibu khawatir jadi telepon kamu."

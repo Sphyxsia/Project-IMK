@@ -101,8 +101,12 @@ screen say(who, what):
     window:
         id "window"
 
-        if who is not None:
+        xalign 0.5
+        yalign 1.0
+        xsize 1450
+        ysize 220
 
+        if who is not None:
             window:
                 id "namebox"
                 style "namebox"
@@ -110,12 +114,8 @@ screen say(who, what):
 
         text what id "what"
 
-
-    ## Jika ada gambar di sisi, tampilkan di atas text. Jangan tampilkan di
-    ## versi HP[Handphone)(Android) - Karena tidak ada ruang.
     if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
-
 
 ## Buat namebox tersedia untuk mengatur gaya melalui objek karakter.
 init python:
@@ -136,7 +136,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Image("gui/tb/Textbox1.png", xalign=0.5, yalign=1.0)
 
 style namebox:
     xpos gui.name_xpos
@@ -145,7 +145,7 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    background Frame("gui/tb/1.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -474,27 +474,29 @@ style main_menu_version:
 ## ini di maksudkan untuk di gunakan dengan cabang satu atau lebih, yang di
 ## tempatkan di dalamnya.
 
+transform tablet_menu_scale:
+    zoom 0.62
+
 screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     style_prefix "game_menu"
 
-    if main_menu:
-        add gui.main_menu_background:
-            xysize (config.screen_width, config.screen_height)
-    else:
-        add gui.game_menu_background:
-            xysize (config.screen_width, config.screen_height)
+    # Background tablet
+    add "gui/game_menu/game_menu_on.png":
+        xysize (config.screen_width, config.screen_height)
 
-    add Solid("#09071199")
+    # Jangan gunakan overlay gelap agar gambar tetap jelas
 
-    # Panel settings/menu di tengah layar.
     frame:
-        xalign 0.5
-        yalign 0.51
-        xsize 1280
-        ysize 690
-        background Solid("#17121de8")
-        padding (38, 24)
+        xalign 0.51
+        yalign 0.47
+        xsize 1350
+        ysize 750
+
+        background None
+        padding (35, 20)
+
+        at tablet_menu_scale
 
         vbox:
             spacing 14
@@ -503,14 +505,11 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 size 48
                 color "#e98caa"
                 bold True
-                outlines [(3, "#160b18", 0, 0)]
 
             add Solid("#b78b9d"):
-                xsize 1204
+                xsize 1280
                 ysize 2
 
-            # Area isi. Tetap mendukung viewport untuk halaman panjang
-            # seperti Save, Load, History, dan Help.
             if scroll == "viewport":
 
                 viewport:
@@ -548,10 +547,9 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                     transclude
 
             add Solid("#b78b9d"):
-                xsize 1204
+                xsize 1280
                 ysize 2
 
-            # Navigasi bawah seperti referensi.
             hbox:
                 xfill True
                 yalign 1.0
@@ -559,33 +557,32 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
                 textbutton _("TITLE"):
                     action MainMenu()
-                    text_size 22
 
                 textbutton _("SAVE"):
                     action ShowMenu("save")
-                    text_size 22
 
                 textbutton _("LOAD"):
                     action ShowMenu("load")
-                    text_size 22
 
                 textbutton _("HISTORY"):
                     action ShowMenu("history")
-                    text_size 22
 
                 textbutton _("OPTIONS"):
                     action ShowMenu("preferences")
-                    text_size 22
 
                 null width 30
 
                 textbutton _("RETURN"):
                     action Return()
-                    text_size 22
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
 
+style game_menu_button_text:
+    color "#D9A0B5"
+    hover_color "#FFFFFF"
+    selected_color "#F5A6C2"
+    outlines [(2, "#211521", 0, 0)]
 
 style game_menu_outer_frame is empty
 style game_menu_navigation_frame is empty
@@ -1279,7 +1276,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame([ "gui/game_menu/confirm_frame.png", "gui/game_menu/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5

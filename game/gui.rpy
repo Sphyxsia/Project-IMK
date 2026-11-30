@@ -94,7 +94,7 @@ define gui.main_menu_background = Movie(
     loop=True,
     size=(1920, 1080)
 )
-define gui.game_menu_background = "gui/game_menu.png"
+define gui.game_menu_background = "gui/game_menu/game_menu_on.png"
 
 
 ## Dialog ######################################################################
