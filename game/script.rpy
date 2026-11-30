@@ -72,9 +72,10 @@ image bg lake3 = "images/bg/lake_afternoon.jpg"
 image bg lake4 = "images/bg/lake_night.jpg"
 image bg lake5 = "images/bg/lake_sunset.jpg"
 image bg langit = "images/bg/blue_sky_tree.jpg"
-image cg 1 = "images/cg/CG1.jpg"
-
-
+image cg 1 = im.Scale("images/cg/CG1.jpg", 1920, 1080)
+image cg 2 = im.Scale("images/cg/CG2.jpg", 1920, 1080)
+image cg 3 = im.Scale("images/cg/CG3.jpg", 1920, 1080)
+image cg 4 = im.Scale("images/cg/CG4.jpg", 1920, 1080)
 # untuk karakter
 image phone = "gui/phone/chat_background.png"
 image reza idle = "images/sprites/reza.png" 
@@ -365,8 +366,7 @@ label m1_gagal:
     $ minigame1 = False
     scene bg room1
     "(Tok tok tok. Reza masuk dengan senter ponsel.)"
-    show bg out_room2
-    show reza idle at ukuran_reza, loncat_bicara
+    show reza idle at ukuran_reza, center with moveinleft
     tk1 "Ki, mati lampu?"
     show kiki idle at tempat_kiki, loncat_bicara
     k "{b}ENGGAK MAS{/b}."
