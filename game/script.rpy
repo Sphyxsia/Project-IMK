@@ -245,11 +245,11 @@ label pipe_lose:
 
 label bab3:
 
-    play music "audio/bgm/danau_ambient.mp3" fadein 1.0
     scene bg room2
     k "Oh iya, hari ini aku kerja bakti di danau. Hmm…. jam sembilan... Masih sempet lah yak. Berangkat ah."
 
     scene bg street with moveinright
+    play music "audio/bgm/danau_ambient.mp3" fadein 1.0
     show bg lake1 with pixellate
     tk1 "Woi, Ki!" 
 
