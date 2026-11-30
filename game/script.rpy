@@ -249,6 +249,7 @@ label bab3:
     k "Oh iya, hari ini aku kerja bakti di danau. Hmm…. jam sembilan... Masih sempet lah yak. Berangkat ah."
 
     scene bg street with moveinright
+    play music "audio/bgm/danau_ambient.mp3" fadein 1.0
     show bg lake1 with pixellate
     tk1 "Woi, Ki!" 
 
@@ -352,6 +353,7 @@ label lake_win:
     tk1 "dih kok jadinya traktir berdua ;-;, dompetku udah mulai nangis nih."
 
     "Danau kembali bersih dan mereka makan mie ayam bareng bertiga."
+    stop music fadeout 1.0
 
     jump ending
 
@@ -392,6 +394,7 @@ label lake_lose:
     tk1 "Iya... aku juga. Mending pulang dulu."
 
     "Mereka tidak jadi makan mie ayam bareng. Masing-masing pulang ke rumah/kos."
+    stop music fadeout 1.0
 
     jump ending
 
@@ -563,7 +566,7 @@ init python:
 
             # koridor: garis tepi dulu, lalu isi
             for width_, color in ((PIPE_LANE + 6, PIPE_WALL),
-                                  (PIPE_LANE, PIPE_LANE_COLOR)):
+                                    (PIPE_LANE, PIPE_LANE_COLOR)):
                 half = width_ // 2
                 for cell in PIPE_CELLS:
                     x, y = pipe_center(cell)
@@ -592,7 +595,7 @@ init python:
                 if ok:
                     # centang
                     cv.lines(PIPE_ORANGE, False,
-                             [(x - 10, y), (x - 3, y + 9), (x + 11, y - 9)], 5)
+                                [(x - 10, y), (x - 3, y + 9), (x + 11, y - 9)], 5)
                 else:
                     # silang
                     cv.line(PIPE_DARK, (x - 9, y - 9), (x + 9, y + 9), 4)
