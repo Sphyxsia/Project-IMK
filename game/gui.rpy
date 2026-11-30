@@ -111,8 +111,8 @@ define gui.textbox_yalign = 1.0
 
 
 ## Penempatan nama karakter yang berbicara, hampir sama dengan kotak text. 
-define gui.name_xpos = 360
-define gui.name_ypos = 0
+define gui.name_xpos = 100
+define gui.name_ypos = 23
 
 ## Penempatan  horizontal nama karakter. Ini dapat berupa 0.0 untuk rata kiri,
 ## 0.5 untuk rata tengah, dan 1.0 untuk rata kanan. 

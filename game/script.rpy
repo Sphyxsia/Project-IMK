@@ -26,7 +26,9 @@ transform ukuran_dinda:
 transform tempat_kiki:
     xalign 0.08
     yalign 1.0
-    zoom 0.8
+    zoom 0.4
+    yoffset 800
+    xoffset -255
 # Deklarasikan gambar di bawah line ini, menggunakan pernyataan image.
 # cnth. image eileen happy = "eileen_happy.png"
 image bg room1 = "images/bg/room_night.jpg"
@@ -82,12 +84,7 @@ label start:
 
     scene bg kereta with dissolve
 
-    show kiki idle:
-        xalign 0.08
-        yalign 1.0
-        zoom 0.5
-        yoffset 1000
-        xoffset -300
+    show kiki idle at tempat_kiki
     k "Halo ibuuu"
 
     i "Kiki! Udah sampe belum, Nak? Dari tadi Ibu khawatir jadi telepon kamu."

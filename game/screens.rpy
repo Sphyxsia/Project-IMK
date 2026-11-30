@@ -100,11 +100,11 @@ screen say(who, what):
 
     window:
         id "window"
-
-        xalign 0.5
+        xalign 0.65
         yalign 1.0
-        xsize 1450
+        xsize 1100
         ysize 220
+
 
         if who is not None:
             window:
@@ -112,10 +112,11 @@ screen say(who, what):
                 style "namebox"
                 text who id "who"
 
-        text what id "what"
-
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+        text what:
+            id "what"
+            xpos 50
+            ypos 80
+            xsize 850
 
 ## Buat namebox tersedia untuk mengatur gaya melalui objek karakter.
 init python:
@@ -132,11 +133,16 @@ style namebox_label is say_label
 
 style window:
     xalign 0.5
-    xfill True
-    yalign gui.textbox_yalign
-    ysize gui.textbox_height
-
-    background Image("gui/tb/Textbox1.png", xalign=0.5, yalign=1.0)
+    xoffset 50
+    xfill False
+    xsize 1250
+    ysize 250
+    yalign 1.0
+    yoffset -50
+    background im.MatrixColor(
+            im.Scale("gui/tb/Textbox1.png", 1250, 250),
+            im.matrix.opacity(1.0)
+    )
 
 style namebox:
     xpos gui.name_xpos
