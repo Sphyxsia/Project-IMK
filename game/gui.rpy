@@ -89,7 +89,11 @@ define gui.title_text_size = 75
 ## Menu utama dan Menu permainan. ##############################################
 
 ## Gambar yang di gunakan untuk Menu utama dan Menu permainan.
-define gui.main_menu_background = "gui/main_menu.png"
+define gui.main_menu_background = Movie(
+    play="gui/main_menu/main_menu.webm",
+    loop=True,
+    size=(1920, 1080)
+)
 define gui.game_menu_background = "gui/game_menu.png"
 
 
