@@ -741,8 +741,8 @@ screen file_slots(title):
                     button:
                         action FileAction(slot)
 
-                        background Transform("gui/button/saves_bg.png", size=(260, 150))
-                        hover_background Transform("gui/button/saves_fg.png", size=(260, 150))
+                        background Transform("gui/save_slots/saves_bg.png", size=(260, 150))
+                        hover_background Transform("gui/save_slots/saves_fg.png", size=(260, 150))
 
                         xsize 260
                         ysize 150
@@ -757,7 +757,7 @@ screen file_slots(title):
                                 ysize 108
 
                                 add FileScreenshot(slot) xsize 192 ysize 108
-                                add "gui/button/save_slot_frame.png" xsize 192 ysize 108
+                                add "gui/save_slots/save_slot_frame.png" xsize 192 ysize 108
 
                             vbox:
                                 spacing 5
