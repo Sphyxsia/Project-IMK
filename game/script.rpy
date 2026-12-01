@@ -1324,18 +1324,22 @@ screen pipe_puzzle():
     if pipe_is_solved():
 
         frame:
-            xalign 0.5
-            yalign 0.95
+            background im.Scale("gui/game_menu/confirm_frame.png", 220, 120)
+            xoffset 865
+            yoffset 900
+            
+            
 
             vbox:
                 spacing 8
+                xoffset 8
+                yoffset 5
 
                 text "Completed!" color "#ff8a1f" size 34 xalign 0.5
 
                 textbutton "LANJUT":
                     xalign 0.5
                     action Return(True)
-
     else:
 
         textbutton "KELUAR":
