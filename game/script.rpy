@@ -392,33 +392,157 @@ label m1_gagal:
     jump bab2
 
 
+
 label bab2:
+
+    # ==========================================
+    # SCENE 1 - KABAR DARI RUMAH
+    # ==========================================
+
     scene bg room2 with fade
-    "Beberapa minggu kemudian, Kiki menerima telepon dari rumah. Masalah air sumur belum selesai."
+    show kiki idle at tempat_kiki
 
-    i "Kiki, kondisi Dinda masih perlu diperhatikan. Ia sempat mengalami gangguan perut, dan kami sedang mengikuti saran dokter."
-    
-    k "Bagaimana dengan air sumurnya, Bu?"
+    "Beberapa hari setelah kejadian mati lampu, Kiki menerima telepon dari rumah."
 
-    i "Airnya masih terlihat keruh. Kami belum tahu pasti apa penyebabnya. Untuk sementara, kami menggunakan sumber air yang lebih aman."
+    show phone at ukuran_phone, right with moveinright
 
-    k "Aku pulang akhir pekan ini, ya, Bu. Aku ingin melihat apa yang bisa kubantu."
+    i "Halo, Kiki. Lagi sibuk, Nak?"
 
-    " Kiki tiba di kampung dan melihat pekerjaan pemasangan jaringan air yang sedang dilakukan warga."
+    show kiki idle at tempat_kiki, loncat_bicara
 
-    k "Pak Darto, saya boleh membantu pekerjaan ini? Saya ingin keluarga saya dan warga punya akses air yang lebih aman. Upahnya juga bisa membantu biaya keluarga."
+    k "Enggak, Bu. Ada apa? Kok tumben telepon malam-malam?"
 
-    d "Tentu, Nak. Tapi pemasangan pipa air minum tidak boleh asal sambung."
+    i "Ibu cuma mau kasih kabar. Kika sedang kurang sehat beberapa hari ini."
 
-    k "Apa yang harus saya perhatikan, Pak?"
+    show kiki sad at tempat_kiki, loncat_bicara
 
-    d "Pertama, ikuti jalur dari sumber atau tangki menuju rumah. Kedua, pastikan pipa air minum terpisah dari saluran limbah dan tidak mudah tercemar. Ketiga, sambungannya harus rapat dan sistemnya perlu diperiksa."
+    k "Hah?! Kika sakit? Sakit apa, Bu?"
 
-    k "Jadi, air yang sudah mengalir belum tentu langsung aman untuk diminum?"
+    i "Demam dan badannya agak lemas. Sekarang sedang Ibu rawat di rumah."
 
-    d "Betul. Kita juga harus memastikan sumbernya layak dan kualitas airnya memenuhi persyaratan."
+    k "Ya ampun... Kika kenapa nggak bilang Kakak dari kemarin?"
+
+    i "Dia nggak mau bikin kamu khawatir."
+
+    i "Oh iya, soal uang bulanan... sepertinya bulan ini Ibu belum bisa mengirimkannya dulu."
+
+    k "..."
+
+    i "Ada beberapa kebutuhan rumah yang harus Ibu prioritaskan. Maaf ya, Nak."
+
+    show kiki sad at tempat_kiki
+
+    k "Enggak apa-apa, Bu. Kiki ngerti kok."
+
+    i "Kamu juga jangan sampai telat makan. Jangan terlalu memaksakan diri."
+
+    k "Iya, Bu. Kiki bakal cari cara."
+
+    i "Kalau begitu Ibu tutup dulu, ya. Jaga kesehatan."
+
+    k "Iya, Bu. Salam buat Kika. Bilang Kakak kangen."
+
+    hide phone with moveoutright
+
+    "Panggilan berakhir. Kiki meletakkan ponselnya dan terdiam."
+
+    k "Uang bulanan belum bisa dikirim... Kika juga lagi sakit."
+
+    k "Aku harus cari cara supaya bisa bantu keluarga."
+
+    k "Hmm... kalau aku cari pekerjaan paruh waktu gimana, ya?"
+
+    # ==========================================
+    # SCENE 2 - BANTUAN REZA
+    # ==========================================
+
+    scene bg out_room1 with dissolve
+
+    show reza idle at ukuran_reza, center with moveinleft
+
+    tk1 "Ki? Kamu kenapa? Dari tadi kelihatan murung."
+
+    show kiki sad at tempat_kiki, loncat_bicara
+
+    k "Za, aku lagi butuh pekerjaan paruh waktu."
+
+    tk1 "Kerja? Tumben banget. Ada masalah?"
+
+    k "Ibu belum bisa kirim uang bulanan. Terus Kika juga lagi sakit."
+
+    k "Aku pengen bantu keluarga, setidaknya buat kebutuhan mereka."
+
+    show reza idle at ukuran_reza, loncat_bicara
+
+    tk1 "Oh... begitu."
+
+    tk1 "Kebetulan aku kenal seseorang yang mungkin bisa bantu."
+
+    show kiki confused at tempat_kiki, loncat_bicara
+
+    k "Siapa?"
+
+    tk1 "Pak Darto. Beliau sedang mengerjakan pemasangan jaringan pipa air di kampung."
+
+    tk1 "Kayaknya beliau butuh tenaga tambahan."
+
+    k "Serius?!"
+
+    tk1 "Iya. Besok aku kenalin kamu ke beliau."
+
+    show kiki idle at tempat_kiki, loncat_bicara
+
+    k "Rezaaa! Makasih banyak!"
+
+    tk1 "Santai. Tapi jangan sampai kerjaannya mengganggu kuliah."
+
+    k "Siap, Bos!"
+
+    # ==========================================
+    # SCENE 3 - PEKERJAAN PIPA
+    # ==========================================
+
+    scene bg street2 with fade
+
+    "Keesokan harinya, Reza mengajak Kiki menemui Pak Darto di lokasi pekerjaan."
+
+    show kiki idle at tempat_kiki
+    show reza idle at ukuran_reza, center
+
+    d "Oh, jadi ini teman yang kamu ceritakan, Reza?"
+
+    tk1 "Iya, Pak. Namanya Kiki. Dia sedang mencari pekerjaan paruh waktu."
+
+    k "Perkenalkan, Pak. Saya Kiki. Kalau memang ada pekerjaan yang bisa saya bantu, saya bersedia."
+
+    d "Kebetulan sekali. Kami sedang memasang jaringan pipa air untuk warga."
+
+    d "Tapi pekerjaan ini harus dilakukan dengan teliti. Kita tidak boleh asal menyambungkan pipa."
+
+    k "Memangnya apa yang harus saya perhatikan, Pak?"
+
+    d "Pertama, perhatikan jalur aliran air dari sumber menuju tempat penampungan."
+
+    d "Kedua, pastikan sambungan pipa terpasang dengan benar agar tidak terjadi kebocoran."
+
+    d "Ketiga, jalur air bersih harus terpisah dari saluran limbah supaya tidak tercemar."
+
+    k "Berarti setiap sambungan harus diperiksa lagi setelah dipasang?"
+
+    d "Betul. Air yang mengalir belum tentu langsung aman untuk diminum."
+
+    d "Kita juga harus memastikan sumber air dan kualitasnya memenuhi persyaratan."
+
+    show kiki idle at tempat_kiki, loncat_bicara
+
+    k "Baik, Pak! Saya akan coba mengerjakannya."
+
+    d "Bagus. Sekarang coba sambungkan jalur pipa yang sudah disiapkan."
+
+    "Kiki mulai mengerjakan tugasnya dengan mengikuti arahan Pak Darto."
 
     jump minigame_pipa
+
 
 label minigame_pipa:
 
@@ -431,18 +555,138 @@ label minigame_pipa:
         jump pipe_lose
 
 
+# ==========================================
+# HASIL MINIGAME CHAPTER 2
+# ==========================================
+
 label pipe_win:
+
+    $ minigame2 = True
+
+    scene bg street2 with dissolve
+
+    show kiki idle at tempat_kiki
+    show reza idle at ukuran_reza, center
 
     k "Yes! Semua pipanya sudah tersambung!"
 
-    $ minigame += 1
+    d "Bagus sekali, Kiki! Kamu cepat memahami cara kerjanya."
+
+    k "Terima kasih, Pak! Saya cuma mengikuti arahan Bapak."
+
+    d "Ini upah untuk pekerjaanmu hari ini."
+
+    "Pak Darto memberikan upah kepada Kiki."
+
+    d "Karena hasil kerjamu rapi, Bapak tambahkan sedikit bonus."
+
+    show kiki idle at tempat_kiki, loncat_bicara
+
+    k "Wah, serius, Pak?! Terima kasih banyak!"
+
+    d "Jangan lupa, tetap utamakan keselamatan dan ketelitian saat bekerja."
+
+    k "Siap, Pak!"
+
+    # ==========================================
+    # TELEPON KIKA - BERHASIL
+    # ==========================================
+
+    scene bg room1 with fade
+
+    show kiki idle at tempat_kiki
+
+    "Malam harinya, Kiki kembali menghubungi keluarganya."
+
+    show phone at ukuran_phone, right with moveinright
+
+    a "KAK KIKIIII!"
+
+    k "Hehehe, halo, Dek! Gimana keadaanmu sekarang?"
+
+    a "Udah mendingan kok, Kak!"
+
+    k "Syukurlah. Kakak senang dengarnya."
+
+    a "Kakak sendiri gimana? Uangnya cukup?"
+
+    k "Tenang aja. Kakak baru dapat pekerjaan paruh waktu."
+
+    a "WAAAH! Kakak sekarang sudah jadi orang sibuk!"
+
+    k "Hahaha! Iya, dong."
+
+    k "Kalau nanti Kakak pulang, Kakak beliin es krim buat kamu, ya."
+
+    a "JANJI?!"
+
+    k "Janji!"
+
+    a "YEAY! KAKAK TERBAIK!"
+
+    "Kiki tertawa kecil mendengar suara adiknya."
+
+    k "Cepat sembuh, ya, Dek. Kakak kangen."
+
+    a "Iyaaa! Kika tunggu es krimnya!"
+
+    hide phone with moveoutright
+
+    "Kiki tersenyum sambil melihat uang hasil kerjanya."
+
+    k "Setidaknya sekarang aku bisa sedikit membantu mereka."
 
     jump bab3
 
 
 label pipe_lose:
 
-    k "Sepertinya aku perlu mencoba lagi nanti."
+    $ minigame2 = False
+
+    scene bg street2 with dissolve
+
+    show kiki sad at tempat_kiki
+    show reza idle at ukuran_reza, center
+
+    k "Aduh... sepertinya ada beberapa sambungan yang belum benar."
+
+    d "Tidak apa-apa, Kiki. Pekerjaan seperti ini memang membutuhkan latihan."
+
+    k "Maaf, Pak. Saya belum bisa menyelesaikannya dengan baik."
+
+    d "Kamu sudah berusaha. Yang penting kamu mau belajar dan tidak mengulangi kesalahan yang sama."
+
+    d "Ini tetap ada upah untuk pekerjaanmu hari ini."
+
+    k "Tapi, Pak..."
+
+    d "Terima saja. Kamu sudah meluangkan waktu dan tenaga untuk membantu."
+
+    k "Terima kasih banyak, Pak. Maaf hasilnya belum maksimal."
+
+    d "Tidak perlu meminta maaf terus. Terus belajar, ya."
+
+    # ==========================================
+    # MALAM HARI - GAGAL
+    # ==========================================
+
+    scene bg room1 with fade
+
+    show kiki sad at tempat_kiki
+
+    "Malam harinya, Kiki duduk sendirian di kamar kos."
+
+    k "Hari ini belum berjalan sesuai harapan..."
+
+    k "Aku sudah berusaha, tapi hasilnya masih belum maksimal."
+
+    k "Setidaknya aku masih mendapatkan sedikit upah."
+
+    k "Semoga Ibu dan Kika baik-baik saja di rumah."
+
+    "Kiki memandangi ponselnya, lalu menarik napas panjang."
+
+    k "Aku harus belajar lebih baik lagi."
 
     jump bab3
 
@@ -601,10 +845,180 @@ label lake_lose:
 
     jump ending
 
+
 label ending:
 
-    return
+    # ==========================================
+    # CHAPTER 4 - GRADUATION DAY
+    # ==========================================
 
+    scene bg class_out with fade
+
+    "Beberapa tahun kemudian..."
+
+    "Hari yang ditunggu-tunggu akhirnya tiba."
+
+    "Kiki, Reza, dan Dinda berdiri di depan gerbang kampus setelah menyelesaikan perjalanan panjang mereka sebagai mahasiswa."
+
+    show kiki idle at tempat_kiki
+    show reza idle at ukuran_reza, center
+    show dinda idle at ukuran_dinda, right
+
+    tk2 "Akhirnya... kita sampai juga di hari wisuda."
+
+    tk1 "Rasanya baru kemarin kita pertama kali ketemu di kelas."
+
+    k "Iya, ya. Dulu kita bahkan belum saling kenal."
+
+    tk2 "Dan sekarang kita sudah mau lulus bersama."
+
+    # ==========================================
+    # VARIASI CHAPTER 1
+    # ==========================================
+
+    if minigame1:
+
+        k "Ngomong-ngomong, masih ingat nggak waktu listrik kos mati?"
+
+        tk1 "Waktu kamu berusaha menyelamatkan tugas pakai panel surya?"
+
+        k "Hahaha! Untung waktu itu berhasil."
+
+        tk1 "Iya. Kalau nggak, mungkin kamu masih sibuk mengerjakan laporan sampai sekarang."
+
+        k "Eh! Jangan ungkit-ungkit!"
+
+    else:
+
+        k "Za, kamu masih ingat waktu bantu aku mengerjakan laporan karena listrik mati?"
+
+        tk1 "Jelas ingat. Kamu panik banget waktu itu."
+
+        k "Untung ada kamu. Kalau nggak, mungkin tugasku nggak selesai."
+
+        tk1 "Hahaha. Setidaknya sekarang kita sudah sampai di sini."
+
+        tk2 "Ternyata perjalanan kalian penuh drama juga."
+
+    # ==========================================
+    # VARIASI CHAPTER 2
+    # ==========================================
+
+    if minigame2:
+
+        "Kiki membuka ponselnya dan melihat pesan dari rumah."
+
+        show phone at ukuran_phone, right with moveinright
+
+        a "KAK KIKIIII! SELAMAT WISUDAAAAA!"
+
+        k "KIKAAA! Hahaha, makasih, Dek!"
+
+        a "Kika bangga banget sama Kakak!"
+
+        k "Kakak juga bangga sama kamu. Jangan lupa janji es krim kita, ya!"
+
+        a "IYAAAA! Jangan lupa dua rasa!"
+
+        k "Hahaha, iya, iya!"
+
+        hide phone with moveoutright
+
+        "Kiki tersenyum. Ia teringat pekerjaan paruh waktu yang dulu dilakukannya demi membantu keluarga."
+
+        k "Rasanya senang banget bisa sampai di titik ini."
+
+    else:
+
+        "Kiki melihat ponselnya. Ada pesan dari rumah yang belum sempat ia balas."
+
+        k "Semoga Kika sudah benar-benar sehat sekarang."
+
+        tk1 "Kamu masih kepikiran soal keluargamu?"
+
+        k "Iya. Dulu aku ingin sekali membantu mereka, tapi waktu itu hasil pekerjaanku belum sesuai harapan."
+
+        tk1 "Tapi kamu tetap berusaha, Ki. Itu juga sesuatu yang patut dibanggakan."
+
+        k "Makasih, Za."
+
+    # ==========================================
+    # VARIASI CHAPTER 3
+    # ==========================================
+
+    "Tiba-tiba, seseorang menghampiri mereka."
+
+    pr "Selamat pagi, Kiki, Reza, dan Dinda."
+
+    show kiki idle at tempat_kiki, loncat_bicara
+
+    k "Oh, Pak Rakha! Selamat pagi, Pak!"
+
+    pr "Saya ingin menyampaikan kabar terkait kesempatan kerja dari Banyu Surya."
+
+    if minigame3:
+
+        pr "Kiki, setelah melihat kontribusi dan hasil kerja kamu dalam kegiatan lingkungan, kami ingin menawarkan posisi Environmental Laboratory Analyst kepada kamu."
+
+        k "Hah?! Saya?!"
+
+        pr "Betul. Kami melihat potensi dan kepedulian kamu terhadap lingkungan."
+
+        show reza idle at ukuran_reza, loncat_bicara
+
+        tk1 "Wah, selamat, Ki! Kamu memang pantas mendapatkannya."
+
+        show dinda idle at ukuran_dinda, loncat_bicara
+
+        tk2 "Selamat, Kiki! Aku ikut senang!"
+
+        k "Terima kasih banyak, Pak! Saya akan berusaha memberikan yang terbaik."
+
+    else:
+
+        pr "Reza, setelah melihat kontribusi dan hasil kerja kamu dalam kegiatan lingkungan, kami ingin menawarkan posisi Environmental Laboratory Analyst kepada kamu."
+
+        tk1 "Saya, Pak?"
+
+        pr "Betul. Kami melihat kemampuan dan potensi kamu untuk bergabung bersama Banyu Surya."
+
+        show kiki idle at tempat_kiki, loncat_bicara
+
+        k "Wah, Reza! Selamat!"
+
+        show dinda idle at ukuran_dinda, loncat_bicara
+
+        tk2 "Akhirnya usaha kamu membuahkan hasil, Za!"
+
+        tk1 "Terima kasih, Pak. Saya akan mempertimbangkan dan memberikan yang terbaik."
+
+    # ==========================================
+    # PENUTUP - FOTO BERSAMA
+    # ==========================================
+
+    "Setelah percakapan selesai, mereka bertiga kembali berkumpul."
+
+    show kiki idle at tempat_kiki
+    show reza idle at ukuran_reza, center
+    show dinda idle at ukuran_dinda, right
+
+    tk2 "Hei! Sebelum pulang, kita foto bareng dulu!"
+
+    tk1 "Setuju. Momen kayak gini nggak boleh dilewatkan."
+
+    k "Ayo! Senyum yang lebar!"
+
+    "Mereka bertiga berdiri berdampingan dan bersiap mengambil foto."
+
+    scene cg 4 with fade
+
+    "Satu foto untuk mengabadikan perjalanan panjang mereka."
+
+    "Dari pertemuan pertama, perjuangan kuliah, pekerjaan, hingga berbagai pengalaman yang mengubah hidup mereka."
+
+    "{size=+30}{b}TAMAT{/b}{/size}"
+
+    return
 
 default pipe_board = set()
 
